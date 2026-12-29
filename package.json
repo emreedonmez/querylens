@@ -1,6 +1,6 @@
 {
   "name": "querylens",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "A local-first SQLite query plan and index performance workbench",
   "type": "module",
@@ -14,7 +14,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run test && npm run build",
+    "compare": "node scripts/compare.mjs",
+    "test:cli": "node --test scripts/compare.test.mjs",
+    "check": "npm run test && npm run test:cli && npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

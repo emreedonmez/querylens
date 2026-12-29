@@ -1,0 +1,29 @@
+name: Workbench feedback
+description: Describe your experience comparing the built-in customer workload.
+title: 'Workbench feedback — '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Open the example](https://emreedonmez.github.io/querylens/?example=customer-workload) and run the comparison. Find the plans for Customer 42 and Latest 100. Decide whether you would keep the index.
+
+        Issues are public. Use only the example. Leave out private SQL, database files, personal information and unredacted reports.
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: What did the index change?
+      description: Which part of the report helped you decide? If you got stuck, describe the last step you reached.
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: Where did you hesitate?
+      description: What did you expect to see, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: replay
+    attributes:
+      label: Did you try replaying the example in the terminal?
+      description: If so, what was easy or difficult to compare across the two reports?

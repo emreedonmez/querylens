@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run check
+      - run: npm run compare -- examples/customer-workload.qlens.json --out orders-report
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
       - run: node scripts/check-subpath.mjs

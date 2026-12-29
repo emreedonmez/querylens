@@ -53,6 +53,30 @@ npm run dev
 
 Open the URL printed by Vite. On Windows, `OPEN-QUERYLENS.cmd` can install dependencies, build the app and open a local preview. To build manually, run `npm run build` followed by `npm run preview`.
 
+## Replay a scenario from the terminal
+
+After `npm ci`, run the checked-in example from the repository root.
+
+```sh
+npm run compare -- examples/customer-workload.qlens.json --out orders-report
+```
+
+Open `orders-report/report.md` to read the plans and weighted timings. Use `orders-report/report.json` for the raw measurements from the same run. The customer index should change the lookup plans. Look at the latest-orders case to see why the index does little for a query sorted by creation date.
+
+You can also export a scenario from the browser using **Save scenario**. The command accepts single queries and workloads built on the generated sample. File-based scenarios still require their matching database in the browser. Review the SQL before running a scenario and check reports for sensitive values before sharing them.
+
+| Exit code | Meaning                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| `0`       | Results match. Timing differences do not affect the exit code.                                     |
+| `1`       | A case failed or returned different results. Inspect the reports before making performance claims. |
+| `2`       | Invalid input, setup or output error, or the 30-second comparison limit was reached.               |
+
+Choose a **new** output directory under an existing parent for each run. The CLI refuses to replace an existing directory. Run `npm run test:cli` to exercise the command on its own.
+
+## Share feedback
+
+Try the [customer workload](https://emreedonmez.github.io/querylens/?example=customer-workload) and [tell me where the comparison became unclear](https://github.com/emreedonmez/querylens/issues/new?template=workbench-feedback.yml). Use only the built-in example. Issues are public.
+
 ## Architecture and tests
 
 React and TypeScript handle editing, file selection and report display. The [engine](src/engine) handles schema inspection, bound SQL execution and paired measurements. The [worker client](src/workerClient.ts) enforces a 30-second wall-clock limit and cancels synchronous SQLite work by terminating its worker.
