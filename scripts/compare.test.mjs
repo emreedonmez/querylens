@@ -39,6 +39,8 @@ test('both formats come from one verified workload and cannot overwrite an earli
   assert.equal(report.equivalent, true);
   assert.equal(report.cases.length, 3);
   assert.ok(read('report.md').includes(report.createdAt));
+  assert.match(read('report.md'), /Runtime: Node v/);
+  assert.match(read('report.md'), /Weighted mean baseline: <?\d+(?:\.\d{1,3})? ms/);
   assert.equal(run().status, 2);
   assert.equal(read('report.json'), raw);
 });
@@ -77,5 +79,13 @@ test('invalid sample metadata leaves no output directory', (t) => {
   const result = run();
   assert.equal(result.status, 2, result.stderr);
   assert.match(result.stderr, /seed/);
+  assert.equal(existsSync(output), false);
+});
+test('a file-based scenario never falls back to generated orders', (t) => {
+  const { scenario, output, run } = fixture(t);
+  scenario.source = { kind: 'file', name: 'orders.sqlite', sha256: '0'.repeat(64) };
+  const result = run();
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /generated samples only/);
   assert.equal(existsSync(output), false);
 });

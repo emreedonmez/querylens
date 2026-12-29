@@ -58,7 +58,7 @@ export function markdown(report: ComparisonReport): string {
         ].join('\n')
       : '';
     return (
-      `# QueryLens workload: ${inlineText(report.config.title)}\n\nRecorded: ${report.createdAt}\n\n${summary ? `Weighted mean baseline: ${summary.baseline} ms; candidate: ${summary.candidate} ms. Declared frequency total: ${summary.frequency}.` : 'Aggregate unavailable: a case failed or returned different results.'}\n\n${report.notes.map((note) => '- ' + note).join('\n')}\n\n` +
+      `# QueryLens workload: ${inlineText(report.config.title)}\n\nRecorded: ${report.createdAt}\n\n${summary ? `Weighted mean baseline: ${formatMs(summary.baseline)} ms. Candidate: ${formatMs(summary.candidate)} ms. Declared frequency total: ${summary.frequency}.` : 'Aggregate unavailable: a case failed or returned different results.'}\n\n${report.notes.map((note) => '- ' + note).join('\n')}\n\n` +
       impactText +
       report.cases
         .map(
@@ -92,9 +92,9 @@ ${fenced(serialize(c.parameters ?? {}), 'json')}
 
 | Metric | Baseline | Candidate |
 | --- | ---: | ---: |
-| Median read (ms/query) | ${a.stats.median} | ${b.stats.median} |
-| p95 read (ms/query) | ${a.stats.p95} | ${b.stats.p95} |
-| Q1–Q3 (ms/query) | ${a.stats.q1}–${a.stats.q3} | ${b.stats.q1}–${b.stats.q3} |
+| Median read (ms/query) | ${formatMs(a.stats.median)} | ${formatMs(b.stats.median)} |
+| p95 read (ms/query) | ${formatMs(a.stats.p95)} | ${formatMs(b.stats.p95)} |
+| Q1–Q3 (ms/query) | ${formatMs(a.stats.q1)}–${formatMs(a.stats.q3)} | ${formatMs(b.stats.q1)}–${formatMs(b.stats.q3)} |
 | Queries per sample | ${a.batch} | ${b.batch} |
 | Database bytes | ${a.bytes} | ${b.bytes} |
 | Median 200-row insert batch (ms) | ${report.writes?.baseline.stats.median ?? 'Not measured'} | ${report.writes?.candidate.stats.median ?? 'Not measured'} |
@@ -120,7 +120,7 @@ Candidate: ${b.samples.join(', ')}
 
 ${report.notes.map((note) => `- ${note}`).join('\n')}
 
-Browser: ${inlineText(report.environment.userAgent)}
+Runtime: ${inlineText(report.environment.userAgent)}
 
 The JSON report contains the complete measurement record and the first 50 result rows. Measurements are machine-specific, not universal performance claims.
 `;
