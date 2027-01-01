@@ -26,7 +26,7 @@ In the [recorded SQLite run](docs/case-study/report.json), building the index co
 
 Choose one of three queries, three indexes and two dataset sizes. PGlite runs the selected SQL in a fresh in-memory worker, checks all returned rows, and reports the median of seven timed calls per variant after warm-up. The initial query runs before index creation. These measurements include transfer and are separate from the alternating SQLite protocol. The engine downloads only on request and has a 90-second limit.
 
-For your own PostgreSQL query, paste the JSON value from **EXPLAIN (FORMAT JSON)** into the plan inspector. It shows estimated rows and operations without connecting to a server. Plans may contain private schema details. The inspector keeps the data in this tab.
+For your own PostgreSQL query, paste the JSON value from **EXPLAIN (FORMAT JSON)** into the plan inspector. It shows estimated rows and operations without connecting to a server. Plans may contain private schema details. The inspector keeps the data in this tab. No PostgreSQL server on hand? Try the [synthetic plan inspector example](docs/POSTGRES-PLAN-EXAMPLE.md).
 
 ## Try an index decision
 
