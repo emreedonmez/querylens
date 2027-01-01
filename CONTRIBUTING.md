@@ -25,3 +25,7 @@ Changes to data generation require a generator-version bump and updated document
 For UI changes, check keyboard access, error/loading/empty states, reduced motion and 320px through desktop layouts. Charts need an equivalent textual interpretation. Timing results must remain readable without color.
 
 Run `npm run format:check` and `node scripts/check-subpath.mjs` after the production build as well. The Checks workflow runs validation for pushes and pull requests; only a successful push to `main` deploys the tested static assets to GitHub Pages.
+
+## Sharing the recorded example
+
+After updating the recorded case study, run `node scripts/share-preview.mjs` with Playwright Chromium installed. Review `public/index-payback.png` and update the image description in `index.html` if the estimates change. The preview uses the simulator and the checked-in example only. The production subpath check verifies the image URL and dimensions.
