@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import type { WorkloadQuery } from '../types';
 
@@ -31,18 +32,18 @@ export function WorkloadEditor({
     try {
       const parsed = JSON.parse(value);
       if (!Array.isArray(parsed) || !parsed.length || parsed.length > 8)
-        throw new Error('Use a JSON array of one to eight cases.');
+        throw new Error(tr('Use a JSON array of one to eight cases.'));
       update({ ...query, cases: parsed.map((item, i) => ({ ...item, id: `case-${i + 1}` })) });
       delete nextErrors[query.id];
     } catch (error) {
-      nextErrors[query.id] = error instanceof Error ? error.message : 'Invalid cases JSON.';
+      nextErrors[query.id] = error instanceof Error ? error.message : tr('Invalid cases JSON.');
     }
     setErrors(nextErrors);
     invalid(Object.values(nextErrors)[0] ?? '');
   }
   return (
     <fieldset className="workload-editor" disabled={disabled}>
-      <div className="query-selector" aria-label="Workload queries">
+      <div className="query-selector" aria-label={tr('Workload queries')}>
         {queries.map((item) => (
           <button
             key={item.id}
@@ -68,14 +69,14 @@ export function WorkloadEditor({
             setSelected(id);
           }}
         >
-          Add query
+          {tr('Add query')}{' '}
         </button>
       </div>
       <div className="query-name-row">
         <label>
-          Query name
+          {tr('Query name')}{' '}
           <input
-            aria-label="Query name"
+            aria-label={tr('Query name')}
             value={query.name}
             maxLength={100}
             onChange={(event) => update({ ...query, name: event.target.value })}
@@ -91,24 +92,24 @@ export function WorkloadEditor({
               invalid(Object.values(remaining)[0] ?? '');
             }}
           >
-            Remove query
+            {tr('Remove query')}{' '}
           </button>
         )}
       </div>
       <div className="workload-inputs">
         <label>
-          Query SQL
+          {tr('Query SQL')}{' '}
           <textarea
-            aria-label="Workload SQL"
+            aria-label={tr('Workload SQL')}
             spellCheck={false}
             value={query.sql}
             onChange={(event) => update({ ...query, sql: event.target.value })}
           />
         </label>
         <label>
-          Parameter cases
+          {tr('Parameter cases')}{' '}
           <textarea
-            aria-label="Parameter cases"
+            aria-label={tr('Parameter cases')}
             spellCheck={false}
             value={caseJson}
             onChange={(event) => editCases(event.target.value)}
@@ -118,8 +119,9 @@ export function WorkloadEditor({
         </label>
       </div>
       <p id="case-help" className="fine-print">
-        Bind with :name. Each case supplies a label, a positive frequency and a parameters object.
-        Use text + CAST(:name AS INTEGER) for exact 64-bit inputs.
+        {tr(
+          'Bind with :name. Each case supplies a label, a positive frequency and a parameters object. Use text + CAST(:name AS INTEGER) for exact 64-bit inputs.',
+        )}{' '}
       </p>
       {Object.hasOwn(errors, query.id) && (
         <p className="notice error" role="alert">

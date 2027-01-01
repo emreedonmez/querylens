@@ -21,6 +21,8 @@ jobs:
       - run: npm run format:check
       - run: npm run check
       - run: npm run compare -- examples/customer-workload.qlens.json --out orders-report
+      - name: Summarize candidate timing changes
+        run: npm run perf:check -- orders-report/report.json
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
       - run: node scripts/check-subpath.mjs

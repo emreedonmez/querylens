@@ -1,6 +1,6 @@
 {
   "name": "querylens",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "A local-first SQLite query plan and index performance workbench",
   "type": "module",
@@ -15,12 +15,14 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "compare": "node scripts/compare.mjs",
-    "test:cli": "node --test scripts/compare.test.mjs",
+    "test:cli": "node --test scripts/compare.test.mjs scripts/performance.test.mjs",
+    "perf:check": "node scripts/performance.mjs",
     "check": "npm run test && npm run test:cli && npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "lucide-react": "^1.72.0",
     "papaparse": "^5.7.1",
     "react": "^19.3.1",

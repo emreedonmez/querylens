@@ -4,9 +4,28 @@
 
 **Does this index pay for itself?** QueryLens runs the same SQLite workload on two copies of a database, builds candidate indexes on one copy, and checks that both return the same rows. The report shows which query plans changed, which queries gained or lost time, and how many warm reads it would take to recover the index build cost at the specified mix.
 
+[Try the simulator](https://emreedonmez.github.io/querylens/?view=lab) · [Türkçe](https://emreedonmez.github.io/querylens/?view=lab&lang=tr) · [PostgreSQL lab](https://emreedonmez.github.io/querylens/?view=postgres) · [Compare reports](https://emreedonmez.github.io/querylens/?view=compare)
+
 [Open the workbench](https://emreedonmez.github.io/querylens/) · [Try the 50,000-order example](https://emreedonmez.github.io/querylens/?example=customer-workload) · [Read the measured case study](docs/case-study/README.md)
 
 ![A three-case workload showing each query's contribution, the estimated build payback, and the change from a scan to an indexed search](docs/screenshots/workload-results.png)
+
+## What if the workload changes?
+
+[![Adjusting the share of customer lookups in the index simulator](docs/screenshots/simulator.png)](https://emreedonmez.github.io/querylens/?view=lab)
+
+In the [recorded SQLite run](docs/case-study/report.json), building the index cost 28.95 ms. Set customer lookups to 80% in the simulator and the estimate is 18 warm reads to recover that cost. At 20%, it takes 68 reads. Both estimates reuse the same measured medians. The mix is hypothetical and excludes writes.
+
+- Choose **Load this mix** to review the scenario, then **Run comparison** to measure it on your device. A zero-frequency case is omitted from the new run. Editing a simulation leaves the source report unchanged.
+- In **SQL recommendations**, check for a remaining scan, a temporary sort, overlapping timings or extra storage. These hints describe plan evidence. Test a change before adopting it.
+- Open **Compare** to select history entries or import two QueryLens JSON reports (10 MiB each). It compares candidate times and plan changes for compatible inputs. Each run verifies its own rows. A preview cannot prove equality across runs.
+- Switch between English and Turkish using the language selector. SQL, data, engine messages and portable exports keep their original form.
+
+## PostgreSQL in the browser
+
+Choose one of three queries, three indexes and two dataset sizes. PGlite runs the selected SQL in a fresh in-memory worker, checks all returned rows, and reports the median of seven timed calls per variant after warm-up. The initial query runs before index creation. These measurements include transfer and are separate from the alternating SQLite protocol. The engine downloads only on request and has a 90-second limit.
+
+For your own PostgreSQL query, paste the JSON value from **EXPLAIN (FORMAT JSON)** into the plan inspector. It shows estimated rows and operations without connecting to a server. Plans may contain private schema details. The inspector keeps the data in this tab.
 
 ## Try an index decision
 
@@ -72,6 +91,17 @@ You can also export a scenario from the browser using **Save scenario**. The com
 | `2`       | Invalid input, setup or output error, or the 30-second comparison limit was reached.               |
 
 Choose a **new** output directory under an existing parent for each run. The CLI refuses to replace an existing directory. Run `npm run test:cli` to exercise the command on its own.
+
+## Check performance in GitHub Actions
+
+After generating reports, run
+
+```sh
+npm run perf:check -- orders-report/report.json
+npm run perf:check -- orders-report/report.json --percent 25 --min-ms 0.5 --strict
+```
+
+The [workflow](.github/workflows/checks.yml) adds a numeric summary to each Actions run. It compares the candidate median with the baseline for each case **in the same run**. It flags increases exceeding both thresholds. The defaults are 25% and 0.5 ms. Missing or unverified results fail the check. A median below timer resolution is marked separately. On shared runners, timing is advisory. Use `--strict` to exit 1 for flagged timings on stable hardware. Invalid reports or thresholds return 2. SQL, parameters and row contents are excluded from the summary.
 
 ## Share feedback
 

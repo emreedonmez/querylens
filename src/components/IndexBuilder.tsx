@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Plus, X, ArrowUp, ArrowDown } from 'lucide-react';
 import type { TableInfo } from '../types';
@@ -32,12 +33,13 @@ export function IndexBuilder({
         disabled={disabled || !current}
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? <X size={13} /> : <Plus size={13} />}Build index
+        {open ? <X size={13} /> : <Plus size={13} />}
+        {tr('Build index')}{' '}
       </button>
       {open && current && (
         <div className="builder-fields">
           <label>
-            Table
+            {tr('Table')}{' '}
             <select
               value={current.name}
               onChange={(event) => {
@@ -52,7 +54,7 @@ export function IndexBuilder({
                 ))}
             </select>
           </label>
-          <div className="builder-columns" role="group" aria-label="Index columns">
+          <div className="builder-columns" role="group" aria-label={tr('Index columns')}>
             {current.columns.map((column) => (
               <label className="checkbox-label" key={column.name}>
                 <input
@@ -123,7 +125,7 @@ export function IndexBuilder({
             </div>
           ))}
           <label>
-            Index name
+            {tr('Index name')}{' '}
             <input
               value={name}
               placeholder={indexName}
@@ -139,7 +141,7 @@ export function IndexBuilder({
               setName('');
             }}
           >
-            Add definition
+            {tr('Add definition')}{' '}
           </button>
         </div>
       )}

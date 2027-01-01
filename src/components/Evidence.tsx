@@ -1,3 +1,5 @@
+import { tr } from '../i18n';
+import { Advice } from './Lab';
 import { PlanChanges } from './PlanChanges';
 import { useState } from 'react';
 import { CheckCircle2, AlertTriangle, Download } from 'lucide-react';
@@ -19,20 +21,20 @@ function Plan({ nodes, title }: { nodes: PlanNode[]; title: string }) {
     return value;
   };
   return (
-    <section className="plan-panel" aria-label={`${title} query plan`}>
+    <section className="plan-panel" aria-label={`${tr(title)} ${tr('query plan')}`}>
       <h3>
         <i className={`series-dot ${title === 'Baseline' ? 'a' : 'b'}`} />
-        {title}
+        {tr(title)}
       </h3>
       <ol className="plan-tree">
         {nodes.map((node) => (
           <li key={node.id} style={{ marginLeft: depth(node) * 16 }}>
             <code>{node.detail}</code>
             <details>
-              <summary>Details</summary>
-              <p>{node.explanation}</p>
+              <summary>{tr('Details')}</summary>
+              <p>{tr(node.explanation)}</p>
               <span className="fine-print">
-                Node {node.id} · parent {node.parent}
+                {tr('Node')} {node.id} {tr('· parent')} {node.parent}
               </span>
             </details>
           </li>
@@ -47,9 +49,9 @@ function Distribution({ a, b }: { a: Measurement; b: Measurement }) {
   return (
     <figure className="distribution">
       <figcaption>
-        Read samples <span>ms / query</span>
+        {tr('Read samples')} <span>{tr('ms / query')}</span>
       </figcaption>
-      <div className="chart-scroll" tabIndex={0} role="region" aria-label="Read timing chart">
+      <div className="chart-scroll" tabIndex={0} role="region" aria-label={tr('Read timing chart')}>
         <svg
           viewBox="0 0 590 140"
           role="img"
@@ -74,7 +76,7 @@ function Distribution({ a, b }: { a: Measurement; b: Measurement }) {
             return (
               <g key={i} className={i ? 'series-b' : 'series-a'}>
                 <text x="0" y={y + 4} className="series-label">
-                  {i ? 'Candidate' : 'Baseline'}
+                  {i ? tr('Candidate') : tr('Baseline')}
                 </text>
                 <line x1={x(m.stats.min)} x2={x(m.stats.max)} y1={y} y2={y} className="whisker" />
                 <rect
@@ -112,19 +114,22 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
   const ratio = a.stats.median > 0 && b.stats.median > 0 ? a.stats.median / b.stats.median : null;
   const overlap = a.stats.q1 <= b.stats.q3 && b.stats.q1 <= a.stats.q3;
   return (
-    <section className="evidence" aria-label="Comparison report">
+    <section className="evidence" aria-label={tr('Comparison report')}>
       <div className="report-heading">
         <div>
-          <h2>Comparison</h2>
+          <h2>{tr('Comparison')}</h2>
           <span>
             {report.source
               ? report.source.name
-              : `${report.config.scale.toLocaleString('en-US')} orders`}{' '}
-            · {report.config.repetitions} paired samples
+              : `${report.config.scale.toLocaleString(tr('en-US', 'tr-TR'))} ${tr('orders')}`}{' '}
+            · {report.config.repetitions} {tr('paired samples')}{' '}
           </span>
         </div>
         <div className="export-actions">
-          <button aria-label="Export JSON report" onClick={() => downloadReport(report, 'json')}>
+          <button
+            aria-label={tr('Export JSON report')}
+            onClick={() => downloadReport(report, 'json')}
+          >
             <Download size={13} />
             JSON
           </button>
@@ -133,25 +138,34 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
       </div>
       {stale && (
         <div className="notice warning" role="status">
-          Settings changed. Run again to update this report.
+          {tr('Settings changed. Run again to update this report.')}{' '}
         </div>
       )}
       {report.format === 'querylens/v1' && (
         <div className="notice warning">
-          Legacy report: rerun for lossless INTEGER verification.
+          {tr('Legacy report: rerun for lossless INTEGER verification.')}{' '}
         </div>
       )}
       <div className={`verification ${report.equivalent ? 'verified' : 'mismatch'}`}>
         {report.equivalent ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
         <strong>
-          {report.equivalent ? 'Results verified' : 'Results differ — comparison is not equivalent'}
+          {report.equivalent
+            ? tr('Results verified')
+            : tr('Results differ — comparison is not equivalent')}
         </strong>
-        <span>{report.result.count.toLocaleString('en-US')} rows · order ignored</span>
+        <span>
+          {report.result.count.toLocaleString(tr('en-US', 'tr-TR'))} {tr('rows · order ignored')}
+        </span>
       </div>
-      <div className="result-nav" aria-label="Report sections">
+      {!stale && <Advice report={report} />}
+      <div className="result-nav" aria-label={tr('Report sections')}>
         {(['plans', 'rows', 'measurements'] as const).map((value) => (
           <button key={value} aria-pressed={tab === value} onClick={() => setTab(value)}>
-            {value === 'plans' ? 'Query plans' : value === 'rows' ? 'Results' : 'Measurements'}
+            {value === 'plans'
+              ? tr('Query plans')
+              : value === 'rows'
+                ? tr('Results')
+                : tr('Measurements')}
           </button>
         ))}
       </div>
@@ -169,8 +183,9 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
           <div className="table-scroll">
             <table>
               <caption>
-                First {report.result.rows.length} of {report.result.count.toLocaleString('en-US')}{' '}
-                rows; verification used the complete result.
+                {tr('First')} {report.result.rows.length} {tr('of')}{' '}
+                {report.result.count.toLocaleString(tr('en-US', 'tr-TR'))}{' '}
+                {tr('rows; verification used the complete result.')}{' '}
               </caption>
               <thead>
                 <tr>
@@ -194,34 +209,34 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
               </tbody>
             </table>
           </div>
-          {report.result.count === 0 && <p className="fine-print">No rows returned.</p>}
+          {report.result.count === 0 && <p className="fine-print">{tr('No rows returned.')}</p>}
         </div>
       )}
       {tab === 'measurements' && (
         <div className="measurement-panel">
           <div className="table-scroll">
             <table>
-              <caption className="sr-only">Read measurements and index costs</caption>
+              <caption className="sr-only">{tr('Read measurements and index costs')}</caption>
               <thead>
                 <tr>
-                  <th scope="col">Metric</th>
-                  <th scope="col">Baseline</th>
-                  <th scope="col">Candidate</th>
+                  <th scope="col">{tr('Metric')}</th>
+                  <th scope="col">{tr('Baseline')}</th>
+                  <th scope="col">{tr('Candidate')}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Median read</th>
+                  <th scope="row">{tr('Median read')}</th>
                   <td>{formatMs(a.stats.median)} ms</td>
                   <td>{formatMs(b.stats.median)} ms</td>
                 </tr>
                 <tr>
-                  <th scope="row">p95 sample</th>
+                  <th scope="row">{tr('p95 sample')}</th>
                   <td>{formatMs(a.stats.p95)} ms</td>
                   <td>{formatMs(b.stats.p95)} ms</td>
                 </tr>
                 <tr>
-                  <th scope="row">Middle 50%</th>
+                  <th scope="row">{tr('Middle 50%')}</th>
                   <td>
                     {formatMs(a.stats.q1)}–{formatMs(a.stats.q3)} ms
                   </td>
@@ -230,26 +245,26 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">Database size</th>
+                  <th scope="row">{tr('Database size')}</th>
                   <td>{formatBytes(a.bytes)}</td>
                   <td>{formatBytes(b.bytes)}</td>
                 </tr>
                 <tr>
-                  <th scope="row">Index build</th>
+                  <th scope="row">{tr('Index build')}</th>
                   <td>—</td>
                   <td>{formatMs(b.buildMs)} ms</td>
                 </tr>
                 <tr>
-                  <th scope="row">Insert batch · 200 rows</th>
+                  <th scope="row">{tr('Insert batch · 200 rows')}</th>
                   <td>
                     {report.writes
                       ? `${formatMs(report.writes.baseline.stats.median)} ms`
-                      : 'Not measured'}
+                      : tr('Not measured')}
                   </td>
                   <td>
                     {report.writes
                       ? `${formatMs(report.writes.candidate.stats.median)} ms`
-                      : 'Not measured'}
+                      : tr('Not measured')}
                   </td>
                 </tr>
               </tbody>
@@ -257,27 +272,33 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
           </div>
           <p className="comparison-note">
             {!report.equivalent
-              ? 'Results differ. These timings do not establish an improvement.'
+              ? tr('Results differ. These timings do not establish an improvement.')
               : ratio === null
-                ? 'Read ratio is below timer resolution.'
+                ? tr('Read ratio is below timer resolution.')
                 : ratio === 1
-                  ? 'Same measured median.'
+                  ? tr('Same measured median.')
                   : ratio > 1
-                    ? `Candidate reads ${ratio.toFixed(2)}× faster in this run.`
-                    : `Candidate reads ${(1 / ratio).toFixed(2)}× slower in this run.`}
+                    ? tr(
+                        `Candidate reads ${ratio.toFixed(2)}× faster in this run.`,
+                        `Aday bu ölçümde ${ratio.toFixed(2)} kat hızlı okundu.`,
+                      )
+                    : tr(
+                        `Candidate reads ${(1 / ratio).toFixed(2)}× slower in this run.`,
+                        `Aday bu ölçümde ${(1 / ratio).toFixed(2)} kat yavaş okundu.`,
+                      )}
             {overlap && ' Middle-50% ranges overlap; repeat to assess noise.'}
           </p>
           <Distribution a={a} b={b} />
           <details className="raw-samples">
-            <summary>Raw samples</summary>
+            <summary>{tr('Raw samples')}</summary>
             <div className="table-scroll">
               <table>
-                <caption>Normalized read samples · ms / query</caption>
+                <caption>{tr('Normalized read samples · ms / query')}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Pair</th>
-                    <th scope="col">Baseline</th>
-                    <th scope="col">Candidate</th>
+                    <th scope="col">{tr('Pair')}</th>
+                    <th scope="col">{tr('Baseline')}</th>
+                    <th scope="col">{tr('Candidate')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -297,13 +318,13 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
         </div>
       )}
       <details className="report-method">
-        <summary>Method & source</summary>
+        <summary>{tr('Method & source')}</summary>
         <dl>
           <dt>SQL</dt>
           <dd>
             <code>{report.config.sql}</code>
           </dd>
-          <dt>Parameters</dt>
+          <dt>{tr('Parameters')}</dt>
           <dd>
             <pre>{serialize(report.config.parameters ?? {})}</pre>
           </dd>
@@ -311,7 +332,7 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
           <dd>
             {report.environment.sqlite} / sql.js {report.environment.sqljs}
           </dd>
-          <dt>Source</dt>
+          <dt>{tr('Source')}</dt>
           <dd>
             {report.source
               ? `${report.source.name} (${report.source.kind})`
@@ -325,12 +346,12 @@ export function Evidence({ report, stale }: { report: Report; stale: boolean }) 
               </dd>
             </>
           )}
-          <dt>Recorded</dt>
+          <dt>{tr('Recorded')}</dt>
           <dd>{new Date(report.createdAt).toLocaleString()}</dd>
         </dl>
         <ul>
           {report.notes.map((note) => (
-            <li key={note}>{note}</li>
+            <li key={note}>{tr(note)}</li>
           ))}
         </ul>
       </details>

@@ -1,0 +1,372 @@
+.app-header {
+  gap: 26px;
+  min-height: 58px;
+  height: auto;
+  flex-wrap: wrap;
+}
+.app-header nav {
+  flex-wrap: wrap;
+  gap: 0 17px;
+}
+.app-header nav button {
+  min-height: 46px;
+}
+.lang-select {
+  margin-left: auto;
+  font-weight: 550;
+}
+.lab-view {
+  display: block;
+  background: linear-gradient(#f4f7fb, white 460px);
+}
+.lab-view .database-sidebar {
+  display: none;
+}
+.lab-view main {
+  max-width: 990px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 50px) clamp(14px, 4vw, 42px);
+}
+.lab-view .reference-page {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.lab-view h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: -0.04em;
+  color: #162c49;
+}
+.lab-view p,
+.lab p {
+  font-size: 14px;
+  color: #485e76;
+  line-height: 1.6;
+  margin: 10px 0 16px;
+  overflow-wrap: anywhere;
+}
+.lab {
+  border: 1px solid #d0dce9;
+  border-radius: 12px;
+  padding: clamp(15px, 2.4vw, 26px);
+  margin: 18px 0;
+  background: white;
+  box-shadow: 0 6px 22px #19335808;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lab-title,
+.lab-foot,
+.presets,
+.lab-control label,
+.lab-bars > div > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab-title svg {
+  color: var(--blue);
+}
+.lab-title button {
+  margin-left: auto;
+}
+.lab-title h2 {
+  font-size: 17px;
+  flex: 1;
+  min-width: min(100%, 170px);
+  letter-spacing: -0.015em;
+}
+.lab p {
+  font-size: 13px;
+}
+.lab-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin: 18px 0;
+}
+.lab-layout > div {
+  min-width: 0;
+}
+.lab-control {
+  background: #153353;
+  color: white;
+  border-radius: 9px;
+  padding: 18px;
+  max-height: 320px;
+  overflow: auto;
+}
+.lab-control p {
+  margin: 14px 0 0;
+  color: #d6e5f8;
+}
+.lab-control label {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  font-size: 14px;
+  font-weight: 550;
+}
+.lab-control label + label {
+  margin-top: 9px;
+}
+.lab-control input[type='number'] {
+  width: 98px;
+  flex-shrink: 0;
+}
+.lab-control input[type='range'] {
+  width: 100%;
+  margin: 10px 0;
+  display: block;
+  cursor: pointer;
+  accent-color: #72e8c3;
+  padding: 0;
+  background: transparent;
+}
+.lab-control strong {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  color: #76f3cf;
+}
+.presets {
+  gap: 6px;
+}
+.lab-control button {
+  color: white;
+  background: #213e61;
+  border: 1px solid #8298ac;
+  padding: 5px 9px;
+}
+.lab-control button:hover,
+.lab-control button[aria-pressed='true'] {
+  color: #153353;
+  background: #ddf6ed;
+}
+.lab-control label + button {
+  margin-top: 12px;
+}
+.lab-control :focus-visible {
+  outline-color: #f9d47a;
+}
+.lab-bars > div > div:first-child {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.lab-bars .track {
+  height: 13px;
+  margin: 6px 0 13px;
+  border-radius: 4px;
+  background: #eaf0f7;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: #4a61bc;
+}
+.lab-bars > div + div .track div {
+  background: #008268;
+}
+.payback {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #47607a;
+  gap: 2px;
+}
+.payback b {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  color: #00674f;
+}
+.lab-foot {
+  border-top: 1px solid #dde5ed;
+  padding-top: 15px;
+  font-size: 12px;
+  color: #4d6074;
+  line-height: 1.5;
+}
+.lab-foot span {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.advice {
+  font-size: 13px;
+  line-height: 1.6;
+  border-left: 3px solid #367ba3;
+  background: #f2f7fc;
+  color: #1a425f;
+  padding: 10px 13px;
+  margin: 12px 0;
+}
+.advice summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.advice svg {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.advice ul {
+  padding-left: 20px;
+}
+.advice small {
+  font-size: 12px;
+}
+.lab-view pre {
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #132f4a;
+  color: #eaf9fe;
+  padding: 14px;
+  border-radius: 7px;
+  max-height: 330px;
+  overflow: auto;
+}
+.pick-report,
+.pg fieldset {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.pick-report label,
+.pg label {
+  display: grid;
+  gap: 9px;
+  font-weight: 600;
+  min-width: 0;
+}
+.pick-report select,
+.pg select {
+  min-width: 0;
+  width: 100%;
+}
+.pick-report input {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.pg fieldset {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pg label {
+  flex: 1 1 155px;
+}
+.pg textarea {
+  width: 100%;
+  display: block;
+  height: 100px;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  border: 1px solid #a9b7c4;
+}
+.pg h2 {
+  font-size: 18px;
+  margin: 26px 0 14px;
+}
+.lab-view caption {
+  text-align: left;
+  margin: 20px 0 10px;
+}
+.report-diff .lab-bars {
+  padding: 10px 0;
+}
+.lab-view .table-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+@media (max-width: 980px) {
+  .app-header {
+    padding: 12px 16px 0;
+    gap: 5px 10px;
+  }
+  .app-header nav {
+    order: 3;
+    width: 100%;
+    gap: 0 15px;
+  }
+}
+@media (max-width: 780px) {
+  .lab-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .app-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 5px;
+  }
+  .app-header nav button {
+    font-size: 12px;
+    min-width: 0;
+    min-height: 40px;
+    line-height: 1.25;
+  }
+  .lab-title {
+    gap: 7px;
+  }
+  .lab-control {
+    padding: 13px;
+  }
+}
+@media (max-width: 510px) {
+  .app-header nav button svg {
+    display: none;
+  }
+  .lab-title h2 {
+    font-size: 15px;
+  }
+  .lab-title > svg {
+    display: none;
+  }
+  .run-actions,
+  .run-toolbar,
+  .workspace-tools,
+  .report-heading,
+  .result-nav {
+    flex-wrap: wrap;
+  }
+  .lab-title button {
+    margin-left: 0;
+  }
+  .lab-bars > div > div:first-child {
+    font-size: 12px;
+  }
+}
+
+.mix-insight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  color: #475e76;
+  font-size: 12px;
+  padding: 13px 0;
+}
+.mix-insight b {
+  color: #163650;
+  font-size: 14px;
+  margin-left: 5px;
+}
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lab-shortcut {
+  background: #f3f7fd;
+  color: #164395;
+  border-color: #d2dfee;
+}

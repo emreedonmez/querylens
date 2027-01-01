@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import customerScenario from '../../examples/customer-workload.qlens.json';
 import { useRef, useState } from 'react';
 import type { DatabaseAsset, RunConfig } from '../types';
@@ -48,7 +49,7 @@ export function ScenarioControls({
           className="sr-only"
           type="file"
           accept=".json"
-          aria-label="Scenario file"
+          aria-label={tr('Scenario file')}
           disabled={disabled}
           onChange={async (event) => {
             const selected = event.target.files?.[0];
@@ -59,19 +60,19 @@ export function ScenarioControls({
             setPreview(null);
             try {
               if (selected.size > MAX_SCENARIO_BYTES)
-                throw new Error('Scenario file limit: 300 KB.');
+                throw new Error(tr('Scenario file limit: 300 KB.'));
               const scenario = parseScenario(await selected.text());
               if (token === version.current) setPreview({ scenario, mode: 'load' });
             } catch (cause) {
               if (token === version.current)
                 setError(
-                  cause instanceof Error ? cause.message : 'The scenario could not be read.',
+                  cause instanceof Error ? cause.message : tr('The scenario could not be read.'),
                 );
             }
           }}
         />
         <button disabled={disabled} onClick={() => file.current?.click()}>
-          Load scenario
+          {tr('Load scenario')}{' '}
         </button>
         <button
           disabled={disabled}
@@ -81,11 +82,11 @@ export function ScenarioControls({
             try {
               setPreview({ scenario: createScenario(config, asset), mode: 'save' });
             } catch (cause) {
-              setError(cause instanceof Error ? cause.message : 'Check scenario settings.');
+              setError(cause instanceof Error ? cause.message : tr('Check scenario settings.'));
             }
           }}
         >
-          Save scenario
+          {tr('Save scenario')}{' '}
         </button>
       </div>
       {error && (
@@ -94,16 +95,17 @@ export function ScenarioControls({
         </div>
       )}
       {preview && (
-        <section className="scenario-preview" aria-label="Scenario preview">
+        <section className="scenario-preview" aria-label={tr('Scenario preview')}>
           <div className="section-heading">
-            <h2>{preview.mode === 'load' ? 'Review scenario' : 'Review export'}</h2>
+            <h2>{preview.mode === 'load' ? tr('Review scenario') : tr('Review export')}</h2>
             <button disabled={disabled} onClick={dismissPreview}>
-              Close preview
+              {tr('Close preview')}{' '}
             </button>
           </div>
           <p className="fine-print">
-            Includes SQL and parameter values, which may be private. No database bytes or query
-            results are included. Applying settings never starts a run.
+            {tr(
+              'Includes SQL and parameter values, which may be private. No database bytes or query results are included. Applying settings never starts a run.',
+            )}{' '}
           </p>
           <pre tabIndex={0}>{JSON.stringify(preview.scenario, null, 2)}</pre>
           <button
@@ -116,12 +118,12 @@ export function ScenarioControls({
                 dismissPreview();
               } catch (cause) {
                 setError(
-                  cause instanceof Error ? cause.message : 'Scenario source does not match.',
+                  cause instanceof Error ? cause.message : tr('Scenario source does not match.'),
                 );
               }
             }}
           >
-            {preview.mode === 'load' ? 'Apply scenario' : 'Download scenario'}
+            {preview.mode === 'load' ? tr('Apply scenario') : tr('Download scenario')}
           </button>
         </section>
       )}

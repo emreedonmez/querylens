@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { FileUp, X, LoaderCircle } from 'lucide-react';
 import { startTask } from '../workerClient';
@@ -56,7 +57,7 @@ export function DataImport({
       });
     } catch {
       setBusy(false);
-      setError('The import worker could not start. Reload the workspace and try again.');
+      setError(tr('The import worker could not start. Reload the workspace and try again.'));
     }
   }
   async function choose(selected?: File) {
@@ -67,11 +68,11 @@ export function DataImport({
     const csv = /\.(csv|tsv)$/i.test(selected.name);
     const sqlite = /\.(db|sqlite|sqlite3)$/i.test(selected.name);
     if (!csv && !sqlite) {
-      setError('Choose a SQLite database (.db, .sqlite, .sqlite3) or a UTF-8 CSV/TSV file.');
+      setError(tr('Choose a SQLite database (.db, .sqlite, .sqlite3) or a UTF-8 CSV/TSV file.'));
       return;
     }
     if (!selected.size || selected.size > (csv ? MAX_CSV_BYTES : MAX_DATABASE_BYTES)) {
-      setError(csv ? 'CSV/TSV limit: 10 MiB.' : 'SQLite limit: 25 MiB.');
+      setError(csv ? tr('CSV/TSV limit: 10 MiB.') : tr('SQLite limit: 25 MiB.'));
       return;
     }
     const token = ++readToken.current;
@@ -97,14 +98,14 @@ export function DataImport({
     } catch {
       if (token !== readToken.current) return;
       setBusy(false);
-      setError('The file could not be read. Select it again.');
+      setError(tr('The file could not be read. Select it again.'));
     }
   }
   return (
-    <section className="import-panel" aria-label="Import data">
+    <section className="import-panel" aria-label={tr('Import data')}>
       <div className="panel-title">
-        <h2>Import data</h2>
-        <button className="icon-button" aria-label="Close import" onClick={close}>
+        <h2>{tr('Import data')}</h2>
+        <button className="icon-button" aria-label={tr('Close import')} onClick={close}>
           <X size={17} />
         </button>
       </div>
@@ -119,7 +120,7 @@ export function DataImport({
           event.target.value = '';
         }}
         className="sr-only"
-        aria-label="Database or dataset file"
+        aria-label={tr('Database or dataset file')}
       />
       <div
         className={`drop-zone ${dragging ? 'dragging' : ''}`}
@@ -132,7 +133,9 @@ export function DataImport({
           event.preventDefault();
           setDragging(false);
           if (event.dataTransfer.files.length !== 1) {
-            setError('Import one file at a time. Add CSV tables sequentially to combine datasets.');
+            setError(
+              tr('Import one file at a time. Add CSV tables sequentially to combine datasets.'),
+            );
             return;
           }
           void choose(event.dataTransfer.files[0]);
@@ -140,15 +143,15 @@ export function DataImport({
       >
         <FileUp size={22} />
         <button onClick={() => input.current?.click()} disabled={busy}>
-          Choose a file
+          {tr('Choose a file')}{' '}
         </button>
-        <span>or drop it here</span>
-        <small>SQLite ≤25 MiB · CSV / TSV ≤10 MiB · processed locally</small>
+        <span>{tr('or drop it here')}</span>
+        <small>{tr('SQLite ≤25 MiB · CSV / TSV ≤10 MiB · processed locally')}</small>
       </div>
       {busy && (
         <p role="status" className="loading-line">
           <LoaderCircle size={15} />
-          Reading data…{' '}
+          {tr('Reading data…')}{' '}
           <button
             onClick={() => {
               stop.current?.();
@@ -157,7 +160,7 @@ export function DataImport({
               setBusy(false);
             }}
           >
-            Cancel import
+            {tr('Cancel import')}{' '}
           </button>
         </p>
       )}
@@ -170,7 +173,7 @@ export function DataImport({
         <div className="csv-preview">
           <div className="import-options">
             <label>
-              Table name
+              {tr('Table name')}{' '}
               <input
                 value={options.table}
                 disabled={busy}
@@ -178,9 +181,9 @@ export function DataImport({
               />
             </label>
             <label>
-              Delimiter
+              {tr('Delimiter')}{' '}
               <select
-                aria-label="CSV delimiter"
+                aria-label={tr('CSV delimiter')}
                 value={options.delimiter}
                 disabled={busy}
                 onChange={(event) => {
@@ -188,23 +191,23 @@ export function DataImport({
                   task({ type: 'csv-preview', bytes: file.bytes, delimiter: event.target.value });
                 }}
               >
-                <option value=",">Comma</option>
-                <option value=";">Semicolon</option>
-                <option value={'\t'}>Tab</option>
-                <option value="|">Pipe</option>
+                <option value=",">{tr('Comma')}</option>
+                <option value=";">{tr('Semicolon')}</option>
+                <option value={'\t'}>{tr('Tab')}</option>
+                <option value="|">{tr('Pipe')}</option>
               </select>
             </label>
             {current && (
               <label>
-                Destination
+                {tr('Destination')}{' '}
                 <select
-                  aria-label="Import destination"
+                  aria-label={tr('Import destination')}
                   value={append ? 'append' : 'new'}
                   disabled={busy}
                   onChange={(event) => setAppend(event.target.value === 'append')}
                 >
-                  <option value="new">New database</option>
-                  <option value="append">Add table to current database</option>
+                  <option value="new">{tr('New database')}</option>
+                  <option value="append">{tr('Add table to current database')}</option>
                 </select>
               </label>
             )}
@@ -212,8 +215,8 @@ export function DataImport({
           <div className="table-scroll">
             <table>
               <caption>
-                {file.name} · {preview.count.toLocaleString('en-US')} records · preview of first{' '}
-                {preview.rows.length}
+                {file.name} · {preview.count.toLocaleString(tr('en-US', 'tr-TR'))}{' '}
+                {tr('records · preview of first')} {preview.rows.length}
               </caption>
               <thead>
                 <tr>
@@ -258,7 +261,7 @@ export function DataImport({
                   <tr key={i}>
                     {row.map((value, j) => (
                       <td key={j} title={value}>
-                        {value === '' ? <span className="muted">empty</span> : value}
+                        {value === '' ? <span className="muted">{tr('empty')}</span> : value}
                       </td>
                     ))}
                   </tr>
@@ -276,7 +279,7 @@ export function DataImport({
                   setOptions((old) => ({ ...old, emptyAsNull: event.target.checked }))
                 }
               />
-              Empty fields become NULL
+              {tr('Empty fields become NULL')}{' '}
             </label>
             <button
               className="primary-button"
@@ -291,14 +294,15 @@ export function DataImport({
                 })
               }
             >
-              Import dataset
+              {tr('Import dataset')}{' '}
             </button>
           </div>
         </div>
       )}
       <p className="fine-print">
-        Files stay in this session. Existing indexes are preserved; original files are never
-        changed. Explicit report downloads may include result data.
+        {tr(
+          'Files stay in this session. Existing indexes are preserved; original files are never changed. Explicit report downloads may include result data.',
+        )}{' '}
       </p>
     </section>
   );

@@ -1,5 +1,7 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import type { WorkloadReport } from '../types';
+import { Simulator } from './Lab';
 import { WorkloadImpact } from './WorkloadImpact';
 import { Evidence } from './Evidence';
 import { downloadReport, formatBytes, formatMs } from '../reporting';
@@ -9,11 +11,14 @@ export function WorkloadEvidence({ report, stale }: { report: WorkloadReport; st
   const current = report.cases[selected],
     summary = report.summary;
   return (
-    <section className="workload-evidence" aria-label="Workload report">
+    <section className="workload-evidence" aria-label={tr('Workload report')}>
       <div className="report-heading">
-        <h2>Workload comparison</h2>
+        <h2>{tr('Workload comparison')}</h2>
         <div className="export-actions">
-          <button aria-label="Export workload JSON" onClick={() => downloadReport(report, 'json')}>
+          <button
+            aria-label={tr('Export workload JSON')}
+            onClick={() => downloadReport(report, 'json')}
+          >
             JSON
           </button>
           <button onClick={() => downloadReport(report, 'md')}>Markdown</button>
@@ -21,43 +26,50 @@ export function WorkloadEvidence({ report, stale }: { report: WorkloadReport; st
       </div>
       {stale && (
         <div className="notice warning" role="status">
-          Settings changed. Run again to update this workload.
+          {tr('Settings changed. Run again to update this workload.')}{' '}
         </div>
       )}
       {summary ? (
         <p className="weighted-summary">
-          Weighted mean:{' '}
+          {tr('Weighted mean:')}{' '}
           <strong>
-            {formatMs(summary.baseline)} → {formatMs(summary.candidate)} ms / execution
+            {formatMs(summary.baseline)} → {formatMs(summary.candidate)} {tr('ms / execution')}{' '}
           </strong>{' '}
-          · {summary.frequency.toLocaleString('en-US')} declared executions
+          · {summary.frequency.toLocaleString(tr('en-US', 'tr-TR'))} {tr('declared executions')}{' '}
           {summary.ratio
-            ? ` · baseline / candidate ${summary.ratio.toFixed(2)}×`
-            : ' · ratio below timer resolution'}
+            ? ` · ${tr('baseline / candidate', 'başlangıç / aday')} ${summary.ratio.toFixed(2)}×`
+            : tr('· ratio below timer resolution')}
         </p>
       ) : (
         <div className="notice warning" role="status">
-          Aggregate unavailable. Resolve failed or mismatched cases before claiming an improvement.
+          {tr(
+            'Aggregate unavailable. Resolve failed or mismatched cases before claiming an improvement.',
+          )}{' '}
         </div>
       )}
       <p className="fine-print">
-        Weighted from case medians and declared frequencies; not an actual production replay. Index
-        build: {formatMs(report.costs.buildMs)} ms · database{' '}
+        {tr(
+          'Weighted from case medians and declared frequencies; not an actual production replay. Index build:',
+        )}{' '}
+        {formatMs(report.costs.buildMs)} {tr('ms · database')}{' '}
         {formatBytes(report.costs.baselineBytes)} → {formatBytes(report.costs.candidateBytes)}.
       </p>
       <WorkloadImpact report={report} select={setSelected} />
+      {!stale && <Simulator report={report} />}
       <div className="table-scroll">
         <table>
           <caption>
-            Each case is measured independently. Select a case for its plans, rows and samples.
+            {tr(
+              'Each case is measured independently. Select a case for its plans, rows and samples.',
+            )}{' '}
           </caption>
           <thead>
             <tr>
-              <th scope="col">Query / case</th>
-              <th scope="col">Frequency</th>
-              <th scope="col">Baseline ms</th>
-              <th scope="col">Candidate ms</th>
-              <th scope="col">Result</th>
+              <th scope="col">{tr('Query / case')}</th>
+              <th scope="col">{tr('Frequency')}</th>
+              <th scope="col">{tr('Baseline ms')}</th>
+              <th scope="col">{tr('Candidate ms')}</th>
+              <th scope="col">{tr('Result')}</th>
             </tr>
           </thead>
           <tbody>
@@ -75,7 +87,11 @@ export function WorkloadEvidence({ report, stale }: { report: WorkloadReport; st
                 <td>{item.report ? formatMs(item.report.baseline.stats.median) : '—'}</td>
                 <td>{item.report ? formatMs(item.report.candidate.stats.median) : '—'}</td>
                 <td>
-                  {item.error ? 'Error' : !item.report?.equivalent ? 'Mismatch' : 'Equal results'}
+                  {item.error
+                    ? tr('Error')
+                    : !item.report?.equivalent
+                      ? tr('Mismatch')
+                      : tr('Equal results')}
                 </td>
               </tr>
             ))}
@@ -87,13 +103,13 @@ export function WorkloadEvidence({ report, stale }: { report: WorkloadReport; st
           {current.queryName} / {current.label}: {current.error}
         </div>
       ) : (
-        current.report && <Evidence key={current.report.id} report={current.report} stale={false} />
+        current.report && <Evidence key={current.report.id} report={current.report} stale={stale} />
       )}
       <details className="report-method">
-        <summary>Workload method</summary>
+        <summary>{tr('Workload method')}</summary>
         <ul>
           {report.notes.map((note) => (
-            <li key={note}>{note}</li>
+            <li key={note}>{tr(note)}</li>
           ))}
         </ul>
       </details>

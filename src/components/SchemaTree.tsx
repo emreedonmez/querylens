@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Table2, Eye, KeyRound, ListFilter } from 'lucide-react';
 import type { TableInfo } from '../types';
 
@@ -11,7 +12,7 @@ export function SchemaTree({
   select: (table: TableInfo) => void;
 }) {
   return (
-    <nav className="schema-tree" aria-label="Database tables">
+    <nav className="schema-tree" aria-label={tr('Database tables')}>
       {tables.map((table) => (
         <details key={table.name} open={selected === table.name}>
           <summary
@@ -26,7 +27,9 @@ export function SchemaTree({
                 {table.name}
               </span>
             </span>
-            <span className="table-count">{table.rows?.toLocaleString('en-US') ?? 'view'}</span>
+            <span className="table-count">
+              {table.rows?.toLocaleString(tr('en-US', 'tr-TR')) ?? 'view'}
+            </span>
           </summary>
           <ul>
             {table.columns.map((column) => (
@@ -43,10 +46,11 @@ export function SchemaTree({
             <details className="existing-indexes">
               <summary>
                 <ListFilter size={12} />
-                {table.indexes.length} existing {table.indexes.length === 1 ? 'index' : 'indexes'}
+                {table.indexes.length} {tr('existing')}{' '}
+                {table.indexes.length === 1 ? 'index' : 'indexes'}
               </summary>
               {table.indexes.map((index) => (
-                <code key={index.name} title={index.sql ?? 'Constraint index'}>
+                <code key={index.name} title={index.sql ?? tr('Constraint index')}>
                   {index.name}
                 </code>
               ))}
