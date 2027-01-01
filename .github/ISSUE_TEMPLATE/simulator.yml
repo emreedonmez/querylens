@@ -1,0 +1,29 @@
+name: Simulator feedback / Simülatör geri bildirimi
+description: Explain a confusing estimate or link. / Tahmin veya bağlantıyla ilgili sorunu anlat.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the built-in [English](https://emreedonmez.github.io/querylens/?view=lab&mix=20&lang=en) or [Turkish](https://emreedonmez.github.io/querylens/?view=lab&mix=20&lang=tr) example only. Issues are public. Keep your own SQL, plans and files private.
+
+        Yalnızca hazır örneği kullan. Bu sayfa herkese açık. Özel sorgu, plan veya dosya paylaşma.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and interface language / Tarayıcı ve arayüz dili
+      placeholder: Firefox, Türkçe
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Which mix did you try and what happened? / Hangi dağılımı denedin ve ne oldu?
+      description: Include the percentage, read estimate and any reload steps. / Yüzdeyi, okuma tahminini ve varsa yenileme adımlarını yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect or find unclear? / Ne bekliyordun veya nerede takıldın?
+    validations:
+      required: true

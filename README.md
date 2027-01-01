@@ -104,7 +104,9 @@ npm run perf:check -- orders-report/report.json --percent 25 --min-ms 0.5 --stri
 
 The [workflow](.github/workflows/checks.yml) adds a numeric summary to each Actions run. It compares the candidate median with the baseline for each case **in the same run**. It flags increases exceeding both thresholds. The defaults are 25% and 0.5 ms. Missing or unverified results fail the check. A median below timer resolution is marked separately. On shared runners, timing is advisory. Use `--strict` to exit 1 for flagged timings on stable hardware. Invalid reports or thresholds return 2. SQL, parameters and row contents are excluded from the summary.
 
-## Share feedback
+## Try it with a teammate
+
+Send [the 20% mix](https://emreedonmez.github.io/querylens/?view=lab&mix=20&lang=en) to a teammate. Ask them to change the customer share to 80% and explain why the payback changes even though the index stays the same. [Report a simulator problem](https://github.com/emreedonmez/querylens/issues/new?template=simulator.yml) · [Find a first task](https://github.com/emreedonmez/querylens/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Contribution guide in English and Turkish](CONTRIBUTING.md)
 
 Try the [customer workload](https://emreedonmez.github.io/querylens/?example=customer-workload) and [tell me where the comparison became unclear](https://github.com/emreedonmez/querylens/issues/new?template=workbench-feedback.yml). Use only the built-in example. Issues are public.
 

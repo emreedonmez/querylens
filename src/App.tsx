@@ -783,6 +783,22 @@ export default function App() {
                 >
                   {tr('Read the recorded experiment', 'Kayıtlı deneyi incele')} ↗
                 </a>
+                {' · '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://github.com/emreedonmez/querylens"
+                >
+                  {tr('Source on GitHub', 'GitHub’da kodu gör')} ↗
+                </a>
+                {' · '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://github.com/emreedonmez/querylens/blob/main/CONTRIBUTING.md"
+                >
+                  {tr('Make a first contribution', 'İlk katkını yap')} ↗
+                </a>
               </p>
             </div>
           )}
