@@ -68,3 +68,35 @@ it('reads a nested PostgreSQL plan while bounding size and depth', () => {
   expect(() => describePlan([{ Plan: {} }])).toThrow();
   expect(() => describePlan({ Plan: { ...seq, Plans: Array(501).fill(seq) } })).toThrow();
 });
+
+function planChain(depth: number) {
+  // The root is depth 0, so a chain to `depth` has depth + 1 nodes.
+  let node: Record<string, unknown> = { 'Node Type': 'Seq Scan', 'Relation Name': 'orders' };
+  for (let i = depth; i > 0; i--) node = { 'Node Type': 'Limit', Plans: [node] };
+  return [{ Plan: node }];
+}
+function planWide(children: number) {
+  const child = { 'Node Type': 'Seq Scan', 'Relation Name': 'orders', 'Plan Rows': 1 };
+  return [
+    {
+      Plan: {
+        'Node Type': 'Append',
+        Plans: Array.from({ length: children }, () => ({ ...child })),
+      },
+    },
+  ];
+}
+it('accepts a PostgreSQL plan at depth 40 and rejects depth 41', () => {
+  const lines = describePlan(planChain(40));
+  expect(lines).toHaveLength(41);
+  expect(lines[0]).toBe('Limit');
+  expect(lines[40]).toBe('  '.repeat(40) + 'Seq Scan · orders');
+  expect(() => describePlan(planChain(41))).toThrow();
+});
+it('accepts a PostgreSQL plan with 500 nodes and rejects 501', () => {
+  const lines = describePlan(planWide(499));
+  expect(lines).toHaveLength(500);
+  expect(lines[0]).toBe('Append');
+  expect(lines[499]).toBe('  Seq Scan · orders · ≈ 1');
+  expect(() => describePlan(planWide(500))).toThrow();
+});
