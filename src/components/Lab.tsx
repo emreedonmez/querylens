@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { RotateCcw, ScanSearch, SlidersHorizontal, ArrowRight } from 'lucide-react';
 import { tr } from '../i18n';
 import { advice, simulate, compareReports, readReport } from '../engine/lab';
@@ -88,6 +88,10 @@ function Times({ a, b, labels }: { a: number; b: number; labels: [string, string
   );
 }
 
+function lookupWeights(share: number) {
+  return [3 * share, share, 4 * (100 - share)];
+}
+
 export function Simulator({
   report,
   openRun,
@@ -102,13 +106,31 @@ export function Simulator({
     ['customer-42', 'customer-999', 'latest-100'].every((id, i) => report.cases[i].caseId === id) &&
     report.cases.every((c, i) => c.report?.config.sql === example.cases[i].report?.config.sql) &&
     !report.source;
-  const [weights, setWeights] = useState(base);
+  const [weights, setWeights] = useState(() => {
+    if (report !== example) return base;
+    const values = new URLSearchParams(location.search).getAll('mix');
+    return values.length === 1 && /^(?:100|[1-9]?\d)$/.test(values[0])
+      ? lookupWeights(Number(values[0]))
+      : base;
+  });
   const [manual, setManual] = useState(!sample);
   const result = simulate(report, weights);
   const percent = Math.round((100 * (weights[0] + weights[1])) / (result?.summary.frequency || 1));
+  // Only the public sample slider has a URL representation. Never serialize a user's cases.
+  const sharedMix = manual || weights.every((w, i) => w === base[i]) ? null : String(percent);
+  useEffect(() => {
+    if (report !== example) return;
+    const timer = setTimeout(() => {
+      const url = new URL(location.href);
+      if (sharedMix === null) url.searchParams.delete('mix');
+      else url.searchParams.set('mix', sharedMix);
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [report, sharedMix]);
   function apply(x: number) {
     setManual(false);
-    setWeights([3 * x, x, 4 * (100 - x)]);
+    setWeights(lookupWeights(x));
   }
   if (!report.equivalent || !report.summary) return null;
   return (
@@ -164,6 +186,15 @@ export function Simulator({
                 {tr(
                   'The two customers share lookups 3 to 1. Latest 100 takes the rest.',
                   'Aramalar iki müşteriye 3’e 1 oranında dağılır. Kalanlar son 100 sipariş sorgusudur.',
+                )}
+                {report === example && (
+                  <>
+                    {' '}
+                    {tr(
+                      'Share this mix using the page URL.',
+                      'Bu dağılımı sayfa adresiyle paylaşabilirsin.',
+                    )}
+                  </>
                 )}
               </p>
             </>

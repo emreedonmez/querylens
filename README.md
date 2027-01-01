@@ -16,6 +16,7 @@
 
 In the [recorded SQLite run](docs/case-study/report.json), building the index cost 28.95 ms. Set customer lookups to 80% in the simulator and the estimate is 18 warm reads to recover that cost. At 20%, it takes 68 reads. Both estimates reuse the same measured medians. The mix is hypothetical and excludes writes.
 
+- Compare [80% lookups](https://emreedonmez.github.io/querylens/?view=lab&mix=80) and [20% lookups](https://emreedonmez.github.io/querylens/?view=lab&mix=20). Move the slider and share the address. Only the built-in example's slider uses `mix` (an integer from 0 to 100). Manual frequencies and imported reports stay out of the URL.
 - Choose **Load this mix** to review the scenario, then **Run comparison** to measure it on your device. A zero-frequency case is omitted from the new run. Editing a simulation leaves the source report unchanged.
 - In **SQL recommendations**, check for a remaining scan, a temporary sort, overlapping timings or extra storage. These hints describe plan evidence. Test a change before adopting it.
 - Open **Compare** to select history entries or import two QueryLens JSON reports (10 MiB each). It compares candidate times and plan changes for compatible inputs. Each run verifies its own rows. A preview cannot prove equality across runs.

@@ -131,6 +131,7 @@ export default function App() {
     const url = new URL(location.href);
     if (['lab', 'postgres', 'compare'].includes(view)) url.searchParams.set('view', view);
     else url.searchParams.delete('view');
+    if (view !== 'lab') url.searchParams.delete('mix');
     history.replaceState(history.state, '', url);
   }, [view]);
   const [importOpen, setImportOpen] = useState(false);
